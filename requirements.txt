@@ -1,0 +1,12 @@
+# Ranking step (CPU-only, no network) needs just numpy:
+numpy>=1.24
+
+# PRIMARY semantic backend, used at PRECOMPUTE time only (needs network+CPU/GPU
+# to download the model once; not used during the timed ranking step).
+# If unavailable, precompute.py automatically falls back to a pure-numpy TF-IDF
+# backend so the pipeline still runs anywhere.
+sentence-transformers>=2.2.2
+
+# Sandbox Web App Demo (optional, for local web interface):
+gradio>=6.11.0
+

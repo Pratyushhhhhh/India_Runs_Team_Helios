@@ -1,0 +1,99 @@
+# Redrob Hackathon — Submission Metadata
+# TODO: Fill in your real team name, name, email, phone before submitting.
+
+team_name: "Helios"
+
+primary_contact:
+  name: "Palak Lohani"
+  email: "palak.lohani195@gmail.com"
+  phone: "+91-7668992324"
+
+team_members:
+  - name: "Palak Lohani"
+    email: "palak.lohani195@gmail.com"
+    role: "Team Lead / ML Engineer"
+
+  - name: "Raj Verma"
+    email: "rajaryanverma22@gmail.com"
+    role: "ML Engineer"
+
+  - name: "Pratyush Bansal"
+    email: "pratyushbansal05@gmail.com"
+    role: "ML Engineer"
+
+  
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/Pratyushhhhhh/India_Runs_Team_Helios.git"
+sandbox_link: "https://huggingface.co/spaces/pratyushhh/redrob-candidate-ranker-team-helios"
+
+reproduce_command: "python rank.py --candidates ./dataset/candidates.jsonl --out ./submission.csv"
+# Assumes artifacts/ already produced by:
+#   python precompute.py --candidates ./dataset/candidates.jsonl --artifacts artifacts --backend auto --save-matrix
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local laptop"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.14"
+  os: "Windows 11"
+  uses_gpu_for_inference: false        # ranking step is CPU-only
+  has_network_during_ranking: false    # ranking step makes no API calls
+  pre_computation_required: true       # embeddings are precomputed offline
+  pre_computation_time_minutes: 5      # sentence-transformers encode of 100K (approx; model download excluded)
+
+# ============================================================================
+# AI tools declaration (transparency only; not penalized)
+# ============================================================================
+ai_tools_used:
+  - "Claude (Anthropic)"
+  - "Gemini Antigravity (Google DeepMind)"
+
+ai_usage_summary: |
+  Used Claude and Gemini Antigravity for architecture discussion, empirical data
+  analysis of the candidate pool, code review, and drafting. All ranking logic
+  is transparent, hand-designed and grounded in the JD rubric; no candidate data
+  is sent to any LLM at rank time, and the ranking step makes no API calls.
+  The scoring pipeline, credibility model, trajectory analysis, and honeypot
+  detection are original designs informed by careful reading of the JD and
+  empirical analysis of the 100K candidate pool.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Hybrid retrieval + transparent rubric re-ranking. Offline, a local
+  sentence-transformer (BAAI/bge-small-en-v1.5) embeds the JD and each
+  candidate's experience text; the CPU-only ranking step does a vectorized
+  cosine recall, then a re-rank blending six components — semantic fit (0.30),
+  title/career trajectory (0.30), credibility-weighted skills (0.18),
+  experience band (0.12), education (0.05) and location (0.05) — combined
+  additively, reduced by explicit JD-disqualifier penalties (all-services
+  careers -0.25, title-chasing -0.12, management drift -0.15, research-only
+  -0.20, LangChain-only -0.15), then multiplied by a bounded behavioural-
+  availability factor [0.55, 1.05] from the 23 redrob_signals.
+
+  Anti-gaming: A skill-credibility model (assessment-vs-claim gap, endorsements,
+  usage duration) neutralises keyword-stuffers — best stuffer ranks ~#1,066.
+  High-precision arithmetic consistency checks (impossible_stint, yoe_gt_span,
+  expert_zero) force honeypots to zero — 0 honeypots in top 100.
+
+  Reasoning is fact-grounded (cites only real profile fields), varied
+  (deterministic per-candidate phrasing), rank-consistent (tone tracks rank
+  band), and honest about gaps.
+
+  Runtime: ~60s for 100K candidates on CPU. Well within the 5-min budget.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

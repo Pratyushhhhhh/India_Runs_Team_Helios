@@ -1,0 +1,62 @@
+# =============================================================================
+# Generated artifacts (regenerate with precompute.py)
+# =============================================================================
+artifacts/
+*.npy
+
+# =============================================================================
+# Large dataset file — too big for GitHub (487 MB)
+# =============================================================================
+dataset/candidates.jsonl
+
+# =============================================================================
+# Dev/internal files — not required deliverables
+# =============================================================================
+# Challenge description copy (for reference only)
+challenge.txt
+
+# Internal team notes
+explanation.md
+
+# Dev scripts used to generate the PDF/DOCX — not needed by graders
+build_proposal.py
+convert_proposal_pdf.py
+
+# Local test script
+test_sandbox.py
+
+# HF Spaces version of README (uploaded separately as README.md on HF)
+HF_README.md
+
+# Internal analysis artifact
+honeypot_ids.json
+
+# Log files
+precompute.log
+*.log
+
+# One-off helper scripts
+upload_to_hf.py
+
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# =============================================================================
+# Editor / OS
+# =============================================================================
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db
+
